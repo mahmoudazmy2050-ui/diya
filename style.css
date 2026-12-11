@@ -179,6 +179,8 @@ body.on .lamp__inner{opacity:.42}
 .lamp__shadow{fill:#0a0d0b;opacity:.30;transition:opacity .8s var(--ease)}
 .lamp__lip{stroke:color-mix(in srgb,var(--accent) 45%,#fff 55%);stroke-width:2;opacity:0;transition:opacity .7s var(--ease)}
 body.on .lamp__lip{opacity:.26}
+.lamp__baseedge{stroke:var(--accent);stroke-width:3;opacity:0;filter:blur(1.5px);transition:opacity .7s var(--ease)}
+body.on .lamp__baseedge{opacity:.85}
 .lamp__rimhot{opacity:0;transition:opacity .7s var(--ease)}
 body.on .lamp__rimhot{opacity:1}
 .lamp__glow{opacity:0;transition:opacity .75s var(--ease)}
@@ -189,7 +191,7 @@ body.on .lamp__shadow{opacity:.30}
 
 body.on .lamp__rim{opacity:1}
 body.on .lamp__ring{opacity:1}
-body.on .lamp__glow{opacity:.9}
+body.on .lamp__glow{opacity:.72}
 body.on .lamp__cone{opacity:1}
 body.on .lamp__pool{opacity:1}
 body.on .lamp__bulb{opacity:1}

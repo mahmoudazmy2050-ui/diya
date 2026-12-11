@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#030505">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030505'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23efbe4a'/%3E%3Cpath d='M16 18v7' stroke='%23efbe4a' stroke-width='2'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.remove('no-js');</script>
-<link rel="stylesheet" href="fonts.css?v=8">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="fonts.css?v=9">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -27,9 +27,10 @@
       <svg class="lamp" viewBox="0 0 500 700" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" style="stop-color:#ffe3ae;stop-opacity:.62"/>
-            <stop offset=".45" style="stop-color:var(--accent);stop-opacity:.28"/>
-            <stop offset="1" style="stop-color:var(--accent);stop-opacity:.07"/>
+            <stop offset="0" style="stop-color:var(--accent);stop-opacity:.88"/>
+            <stop offset=".28" style="stop-color:var(--accent);stop-opacity:.66"/>
+            <stop offset=".75" style="stop-color:var(--accent);stop-opacity:.21"/>
+            <stop offset="1" style="stop-color:var(--accent);stop-opacity:.06"/>
           </linearGradient>
           <radialGradient id="poolGrad" cx=".5" cy=".5" r=".5">
             <stop offset="0" style="stop-color:var(--accent);stop-opacity:.55"/>
@@ -51,6 +52,11 @@
           </radialGradient>
           <clipPath id="rimClip"><ellipse cx="250" cy="202" rx="96" ry="19"/></clipPath>
           <clipPath id="baseClip"><ellipse cx="233" cy="651" rx="84" ry="13"/></clipPath>
+          <radialGradient id="innerGrad" cx=".5" cy=".55" r=".5">
+            <stop offset="0" style="stop-color:#fff2cf;stop-opacity:.45"/>
+            <stop offset=".45" style="stop-color:var(--accent);stop-opacity:.42"/>
+            <stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/>
+          </radialGradient>
           <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="9"/>
           </filter>
@@ -65,13 +71,13 @@
           <polygon class="lamp__shadow" points="180,436 198,436 246,662 150,662" filter="url(#soft)"/>
         </g>
         <ellipse class="lamp__pool" cx="233" cy="660" rx="212" ry="32" fill="url(#poolGrad)" filter="url(#softer)"/>
-        <ellipse class="lamp__glow" cx="250" cy="200" rx="88" ry="14" fill="url(#bulbGrad)" filter="url(#soft)"/>
+        <ellipse class="lamp__glow" cx="250" cy="206" rx="86" ry="10" fill="url(#bulbGrad)" filter="url(#soft)"/>
 
         <g class="lamp__rig">
           <!-- القاعدة: قرص رفيع -->
           <path class="lamp__baseside" d="M149 651 v8 a84 13 0 0 0 168 0 v-8 z"/>
           <ellipse class="lamp__base" cx="233" cy="651" rx="84" ry="13"/>
-          <ellipse class="lamp__rimhot" clip-path="url(#baseClip)" cx="233" cy="657" rx="42" ry="7" fill="url(#rimHot)" opacity=".5"/>
+          <path class="lamp__baseedge" d="M170 659 A84 13 0 0 0 296 659" fill="none"/>
           <ellipse class="lamp__ring" cx="218" cy="645" rx="10.5" ry="4.5" fill="#0a1010"/>
 
           <!-- الذراع: أنبوب رفيع بمفصل واحد عند الكوع -->
@@ -90,10 +96,10 @@
           <!-- الظل -->
           <g transform="rotate(-9 250 202)">
             <ellipse class="lamp__rim" cx="250" cy="202" rx="96" ry="19"/>
-            <ellipse class="lamp__rimhot" clip-path="url(#rimClip)" cx="250" cy="218" rx="46" ry="13" fill="url(#rimHot)"/>
+            <ellipse class="lamp__rimhot" clip-path="url(#rimClip)" cx="250" cy="210" rx="48" ry="15" fill="url(#rimHot)"/>
             <path class="lamp__shade" d="M154 202 C154 150 190 112 250 112 C310 112 346 150 346 202 Z"/>
             <path class="lamp__lip" d="M162 200 A90 15 0 0 1 338 200" fill="none"/>
-            <ellipse class="lamp__inner" cx="250" cy="195" rx="74" ry="18" fill="url(#bulbGrad)" filter="url(#soft)"/>
+            <ellipse class="lamp__inner" cx="250" cy="206" rx="72" ry="9" fill="url(#innerGrad)"/>
           </g>
         </g>
       </svg>
@@ -210,6 +216,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
