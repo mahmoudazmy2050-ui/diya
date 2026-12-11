@@ -168,20 +168,22 @@ html[dir="rtl"] .brand__rule{letter-spacing:.18em;font-size:12px}
 /* الرسم نفسه */
 .lamp__metal{fill:none;stroke:color-mix(in srgb,var(--accent) 8%,#0e1817 92%);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;transition:stroke .7s var(--ease)}
 .lamp__ring{fill:none;stroke:var(--accent);stroke-width:4;opacity:.72;transition:opacity .5s var(--ease),stroke .7s var(--ease)}
-.lamp__shade{fill:url(#shadeGrad);stroke:color-mix(in srgb,var(--accent) 40%,#0d1414 60%);stroke-width:6.5;transition:stroke .7s var(--ease)}
+.lamp__shade{fill:url(#shadeGrad);stroke:color-mix(in srgb,var(--accent) 10%,#0a1211 90%);stroke-width:6.5;transition:stroke .7s var(--ease)}
 .lamp__inner{opacity:0;transition:opacity .8s var(--ease)}
 body.on .lamp__inner{opacity:.42}
 .lamp__rim{fill:none;stroke:var(--accent);stroke-width:3.2;opacity:.55;transition:opacity .6s var(--ease),stroke .7s var(--ease)}
 .lamp__metal--hi{fill:none;stroke:rgba(255,255,255,.13);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .7s var(--ease)}
 .lamp__baseside{fill:#0a1211}
-.lamp__base{fill:#121c1b;stroke:color-mix(in srgb,var(--accent) 40%,#0d1414 60%);stroke-width:4;transition:stroke .7s var(--ease)}
+.lamp__base{fill:#121c1b;stroke:color-mix(in srgb,var(--accent) 14%,#0a1211 86%);stroke-width:3;transition:stroke .7s var(--ease)}
 
-.lamp__shadow{fill:#050807;opacity:.22;transition:opacity .8s var(--ease)}
+.lamp__shadow{fill:#0a0d0b;opacity:.30;transition:opacity .8s var(--ease)}
+.lamp__lip{stroke:color-mix(in srgb,var(--accent) 45%,#fff 55%);stroke-width:2;opacity:0;transition:opacity .7s var(--ease)}
+body.on .lamp__lip{opacity:.26}
 .lamp__rimhot{opacity:0;transition:opacity .7s var(--ease)}
 body.on .lamp__rimhot{opacity:1}
 .lamp__glow{opacity:0;transition:opacity .75s var(--ease)}
 .lamp__cone{opacity:0;transition:opacity .8s var(--ease)}
-body.on .lamp__shadow{opacity:.22}
+body.on .lamp__shadow{opacity:.30}
 .lamp__pool{opacity:0;transition:opacity .8s var(--ease)}
 .lamp__bulb{opacity:0;transition:opacity .6s var(--ease)}
 
