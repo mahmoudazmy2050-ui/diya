@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#030505">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030505'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23efbe4a'/%3E%3Cpath d='M16 18v7' stroke='%23efbe4a' stroke-width='2'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.remove('no-js');</script>
-<link rel="stylesheet" href="fonts.css?v=6">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="fonts.css?v=7">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -44,6 +44,11 @@
             <stop offset="0" style="stop-color:#101a19"/>
             <stop offset="1" style="stop-color:#070d0d"/>
           </linearGradient>
+          <radialGradient id="rimHot" cx=".5" cy=".5" r=".5">
+            <stop offset="0" style="stop-color:#fff;stop-opacity:.75"/>
+            <stop offset=".45" style="stop-color:#fff;stop-opacity:.26"/>
+            <stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/>
+          </radialGradient>
           <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="9"/>
           </filter>
@@ -52,8 +57,9 @@
           </filter>
         </defs>
 
-        <g class="lamp__cone" filter="url(#soft)">
-          <polygon points="154,217 250,223 346,187 470,660 -10,660" fill="url(#coneGrad)"/>
+        <g class="lamp__cone">
+          <polygon points="154,217 250,223 346,187 382,662 18,662" fill="url(#coneGrad)"/>
+          <polygon class="lamp__shadow" points="180,436 198,436 246,662 150,662"/>
         </g>
         <ellipse class="lamp__pool" cx="233" cy="660" rx="212" ry="32" fill="url(#poolGrad)" filter="url(#softer)"/>
         <ellipse class="lamp__glow" cx="250" cy="200" rx="88" ry="14" fill="url(#bulbGrad)" filter="url(#soft)"/>
@@ -80,6 +86,7 @@
           <!-- shade -->
           <g transform="rotate(-9 250 202)">
             <ellipse class="lamp__rim" cx="250" cy="202" rx="96" ry="19"/>
+            <ellipse class="lamp__rimhot" cx="250" cy="219" rx="58" ry="11" fill="url(#rimHot)"/>
             <path class="lamp__shade" d="M154 202 C154 150 190 112 250 112 C310 112 346 150 346 202 Z"/>
             <ellipse class="lamp__inner" cx="250" cy="195" rx="74" ry="18" fill="url(#bulbGrad)" filter="url(#soft)"/>
           </g>
@@ -198,6 +205,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

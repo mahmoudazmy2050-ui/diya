@@ -171,13 +171,17 @@ html[dir="rtl"] .brand__rule{letter-spacing:.18em;font-size:12px}
 .lamp__shade{fill:url(#shadeGrad);stroke:color-mix(in srgb,var(--accent) 40%,#0d1414 60%);stroke-width:6.5;transition:stroke .7s var(--ease)}
 .lamp__inner{opacity:0;transition:opacity .8s var(--ease)}
 body.on .lamp__inner{opacity:.42}
-.lamp__rim{fill:none;stroke:var(--accent);stroke-width:6;opacity:.55;transition:opacity .6s var(--ease),stroke .7s var(--ease)}
+.lamp__rim{fill:none;stroke:var(--accent);stroke-width:3.2;opacity:.55;transition:opacity .6s var(--ease),stroke .7s var(--ease)}
 .lamp__metal--hi{fill:none;stroke:rgba(255,255,255,.13);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .7s var(--ease)}
 .lamp__baseside{fill:#0a1211}
 .lamp__base{fill:#121c1b;stroke:color-mix(in srgb,var(--accent) 40%,#0d1414 60%);stroke-width:4;transition:stroke .7s var(--ease)}
 
+.lamp__shadow{fill:#050807;opacity:.22;transition:opacity .8s var(--ease)}
+.lamp__rimhot{opacity:0;transition:opacity .7s var(--ease)}
+body.on .lamp__rimhot{opacity:1}
 .lamp__glow{opacity:0;transition:opacity .75s var(--ease)}
 .lamp__cone{opacity:0;transition:opacity .8s var(--ease)}
+body.on .lamp__shadow{opacity:.22}
 .lamp__pool{opacity:0;transition:opacity .8s var(--ease)}
 .lamp__bulb{opacity:0;transition:opacity .6s var(--ease)}
 
