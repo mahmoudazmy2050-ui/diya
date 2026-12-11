@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salman Ansari — Your Space</title>
+<meta name="description" content="Pull the cord, the lamp turns on, your space opens.">
+<meta name="theme-color" content="#030505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030505'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23efbe4a'/%3E%3Cpath d='M16 18v7' stroke='%23efbe4a' stroke-width='2'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.remove('no-js');</script>
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="brand">
+  <h1 class="brand__name">Salman Ansari</h1>
+  <p class="brand__rule"><span>Full Stack Developer</span></p>
+</header>
+
+<main class="scene">
+
+  <div class="lampwrap">
+    <div class="lamp-stage" id="stage">
+      <svg class="lamp" viewBox="0 0 500 700" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--accent);stop-opacity:.5"/>
+            <stop offset=".45" style="stop-color:var(--accent);stop-opacity:.18"/>
+            <stop offset="1" style="stop-color:var(--accent);stop-opacity:.02"/>
+          </linearGradient>
+          <radialGradient id="poolGrad" cx=".5" cy=".5" r=".5">
+            <stop offset="0" style="stop-color:var(--accent);stop-opacity:.55"/>
+            <stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/>
+          </radialGradient>
+          <radialGradient id="bulbGrad" cx=".5" cy=".5" r=".5">
+            <stop offset="0" style="stop-color:#fff;stop-opacity:.95"/>
+            <stop offset=".55" style="stop-color:var(--accent);stop-opacity:.75"/>
+            <stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/>
+          </radialGradient>
+          <linearGradient id="shadeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:#101a19"/>
+            <stop offset="1" style="stop-color:#070d0d"/>
+          </linearGradient>
+          <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="9"/>
+          </filter>
+          <filter id="softer" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="26"/>
+          </filter>
+        </defs>
+
+        <g class="lamp__cone" filter="url(#soft)">
+          <polygon points="156,208 344,208 470,612 -10,612" fill="url(#coneGrad)"/>
+        </g>
+        <ellipse class="lamp__pool" cx="206" cy="610" rx="210" ry="32" fill="url(#poolGrad)" filter="url(#softer)"/>
+        <ellipse class="lamp__glow" cx="250" cy="204" rx="92" ry="17" fill="url(#bulbGrad)" filter="url(#soft)"/>
+        <ellipse class="lamp__bulb" cx="250" cy="206" rx="22" ry="5.5" fill="#fff" opacity=".85"/>
+
+        <g transform="rotate(-2.5 230 400)">
+          <path class="lamp__shade" d="M154 202 A96 88 0 0 1 346 202 Z"/>
+          <ellipse class="lamp__rim" cx="250" cy="202" rx="96" ry="15"/>
+          <ellipse class="lamp__inner" cx="250" cy="198" rx="86" ry="34" fill="url(#bulbGrad)" filter="url(#soft)"/>
+          <path class="lamp__metal" d="M190 216 L152 414"/>
+          <path class="lamp__metal" d="M152 414 L206 584"/>
+          <path class="lamp__metal" d="M206 584 L206 598"/>
+          <circle class="lamp__ring" cx="152" cy="414" r="10"/>
+          <circle cx="152" cy="414" r="3.4" fill="#0b1211"/>
+          <ellipse class="lamp__base" cx="206" cy="606" rx="98" ry="18"/>
+          <ellipse cx="206" cy="603" rx="34" ry="6" fill="#0e1616" opacity=".85"/>
+
+          <g class="cordgroup">
+            <path d="M286 210 L286 336" fill="none" style="stroke:var(--accent);stroke-width:3;stroke-linecap:round;opacity:.85"/>
+            <circle class="cord__bead" cx="286" cy="350" r="10" fill="none" style="stroke:var(--accent);stroke-width:3.6"/>
+            <circle cx="286" cy="350" r="3" style="fill:var(--accent)"/>
+          </g>
+        </g>
+      </svg>
+
+      <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+
+      <button class="cord" id="cord" type="button" aria-label="Pull the lamp cord" aria-pressed="false"></button>
+    </div>
+    <p class="hint">Pull the cord</p>
+  </div>
+
+  <section class="auth" id="auth" aria-labelledby="authTitle">
+    <div class="auth__top">
+      <span class="auth__eyebrow">Your Space</span>
+      <span class="auth__dot" aria-hidden="true"></span>
+    </div>
+
+    <h2 class="auth__title" id="authTitle">Welcome</h2>
+    <p class="auth__sub" id="authSub">Log in to continue to your account</p>
+
+    <div class="tabs" role="tablist" aria-label="Log in or sign up">
+      <button class="tab is-active" type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="panelLogin" data-tab="login" data-title="Welcome" data-sub="Log in to continue to your account">Login</button>
+      <button class="tab" type="button" role="tab" id="tabSignup" aria-selected="false" aria-controls="panelSignup" data-tab="signup" data-title="Sign Up" data-sub="Create an account to get started">Sign Up</button>
+    </div>
+
+    <form class="form" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+      <label class="field" data-field>
+        <span class="field__label">Email</span>
+        <span class="field__box">
+          <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Enter your email" aria-describedby="errLoginEmail" data-msg-empty="Enter your email" data-msg-invalid="That email doesn't look right">
+        </span>
+        <span class="field__err" id="errLoginEmail" role="alert"></span>
+      </label>
+
+      <div class="field" data-field>
+        <div class="field__row">
+          <span class="field__label">Password</span>
+          <a class="field__link" href="#" id="forgot" data-toast="Type your email and we'll send a reset link">Forgot?</a>
+        </div>
+        <span class="field__box">
+          <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+          <input type="password" name="password" autocomplete="current-password" placeholder="Enter password" aria-describedby="errLoginPass" data-msg-empty="Enter your password">
+        </span>
+        <span class="field__err" id="errLoginPass" role="alert"></span>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" name="remember" checked>
+        <span class="check__box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.4 4.6 9 10 3.2"/></svg></span>
+        <span>Remember me</span>
+      </label>
+
+      <button class="btn" type="submit" data-done="You're in ✓">
+        <span class="btn__label">Log In</span>
+        <span class="btn__spin" aria-hidden="true"></span>
+        <span class="btn__check" aria-hidden="true">✓</span>
+      </button>
+      <p class="form__note" role="status"></p>
+    </form>
+
+    <form class="form" id="panelSignup" role="tabpanel" aria-labelledby="tabSignup" novalidate hidden>
+      <label class="field" data-field>
+        <span class="field__label">Name</span>
+        <span class="field__box">
+          <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.6-3.7 4.2-5.4 7.5-5.4s5.9 1.7 7.5 5.4"/></svg>
+          <input type="text" name="name" autocomplete="name" placeholder="Your name" aria-describedby="errSignName" data-msg-empty="Enter your name">
+        </span>
+        <span class="field__err" id="errSignName" role="alert"></span>
+      </label>
+
+      <label class="field" data-field>
+        <span class="field__label">Email</span>
+        <span class="field__box">
+          <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="Enter your email" aria-describedby="errSignEmail" data-msg-empty="Enter your email" data-msg-invalid="That email doesn't look right">
+        </span>
+        <span class="field__err" id="errSignEmail" role="alert"></span>
+      </label>
+
+      <label class="field" data-field>
+        <span class="field__label">Password</span>
+        <span class="field__box">
+          <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+          <input type="password" name="password" autocomplete="new-password" placeholder="Create password" aria-describedby="errSignPass" data-min="8" data-msg-empty="Create a password" data-msg-short="Use at least 8 characters">
+        </span>
+        <span class="field__err" id="errSignPass" role="alert"></span>
+      </label>
+
+      <button class="btn" type="submit" data-done="Account created ✓">
+        <span class="btn__label">Create Account</span>
+        <span class="btn__spin" aria-hidden="true"></span>
+        <span class="btn__check" aria-hidden="true">✓</span>
+      </button>
+      <p class="form__note" role="status"></p>
+    </form>
+
+    <p class="or">Or continue with</p>
+    <div class="socials">
+      <button class="social" type="button" data-social="Google" data-toast="Google sign-in is coming soon">Google</button>
+      <button class="social" type="button" data-social="GitHub" data-toast="GitHub sign-in is coming soon">GitHub</button>
+      <button class="social" type="button" data-social="Apple" data-toast="Apple sign-in is coming soon">Apple</button>
+    </div>
+  </section>
+</main>
+
+<section class="code" aria-label="The code behind the lamp">
+  <div class="code__bar">
+    <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+    <span class="code__file">lamp.js</span>
+  </div>
+  <pre class="code__body" aria-hidden="true"><div class="code__row" data-line="1"><span class="code__ln">1</span><span class="code__cl"><span class="t-k">const</span> cord <span class="t-p">=</span> <span class="t-v">document</span><span class="t-p">.</span><span class="t-f">querySelector</span><span class="t-p">(</span><span class="t-s">'#cord'</span><span class="t-p">);</span></span></div><div class="code__row" data-line="2"><span class="code__ln">2</span><span class="code__cl"><span class="t-k">const</span> hues <span class="t-p">=</span> <span class="t-p">[</span><span class="t-n">45</span><span class="t-p">,</span> <span class="t-n">182</span><span class="t-p">,</span> <span class="t-n">345</span><span class="t-p">,</span> <span class="t-n">150</span><span class="t-p">,</span> <span class="t-n">220</span><span class="t-p">];</span></span></div><div class="code__row" data-line="3"><span class="code__ln">3</span><span class="code__cl"><span class="t-k">let</span> step <span class="t-p">=</span> <span class="t-p">-</span><span class="t-n">1</span><span class="t-p">;</span></span></div><div class="code__row" data-line="4"><span class="code__ln">4</span><span class="code__cl"> </span></div><div class="code__row is-current" data-line="5"><span class="code__ln">5</span><span class="code__cl">cord<span class="t-p">.</span><span class="t-f">addEventListener</span><span class="t-p">(</span><span class="t-s">'click'</span><span class="t-p">,</span> <span class="t-p">()</span> <span class="t-p">=&gt;</span> <span class="t-p">{</span></span></div><div class="code__row" data-line="6"><span class="code__ln">6</span><span class="code__cl">  step<span class="t-p">++;</span></span></div><div class="code__row" data-line="7"><span class="code__ln">7</span><span class="code__cl">  <span class="t-k">if</span> <span class="t-p">(</span>step <span class="t-p">&gt;=</span> hues<span class="t-p">.</span>length<span class="t-p">)</span> step <span class="t-p">=</span> <span class="t-p">-</span><span class="t-n">1</span><span class="t-p">;</span></span></div><div class="code__row" data-line="8"><span class="code__ln">8</span><span class="code__cl">  <span class="t-k">const</span> on <span class="t-p">=</span> step <span class="t-p">&gt;=</span> <span class="t-n">0</span><span class="t-p">;</span></span></div><div class="code__row" data-line="9"><span class="code__ln">9</span><span class="code__cl">  <span class="t-v">document</span><span class="t-p">.</span>body<span class="t-p">.</span>classList<span class="t-p">.</span><span class="t-f">toggle</span><span class="t-p">(</span><span class="t-s">'on'</span><span class="t-p">,</span> on<span class="t-p">);</span></span></div><div class="code__row" data-line="10"><span class="code__ln">10</span><span class="code__cl">  <span class="t-k">if</span> <span class="t-p">(</span>on<span class="t-p">)</span> <span class="t-f">setHue</span><span class="t-p">(</span>hues<span class="t-p">[</span>step<span class="t-p">]);</span></span></div><div class="code__row" data-line="11"><span class="code__ln">11</span><span class="code__cl">  <span class="t-f">pullCord</span><span class="t-p">(</span><span class="t-n">52</span><span class="t-p">);</span></span></div><div class="code__row" data-line="12"><span class="code__ln">12</span><span class="code__cl"><span class="t-p">});</span></span></div></pre>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>

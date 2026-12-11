@@ -144,3 +144,54 @@
           <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.6-3.7 4.2-5.4 7.5-5.4s5.9 1.7 7.5 5.4"/></svg>
           <input type="text" name="name" autocomplete="name" placeholder="اسمك بالكامل" aria-describedby="errSignName" data-msg-empty="اكتب اسمك">
         </span>
+        <span class="field__err" id="errSignName" role="alert"></span>
+      </label>
+
+      <label class="field" data-field>
+        <span class="field__label">البريد الإلكتروني</span>
+        <span class="field__box">
+          <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="اكتب بريدك الإلكتروني" aria-describedby="errSignEmail" data-msg-empty="اكتب بريدك الإلكتروني" data-msg-invalid="البريد الإلكتروني مش مظبوط">
+        </span>
+        <span class="field__err" id="errSignEmail" role="alert"></span>
+      </label>
+
+      <label class="field" data-field>
+        <span class="field__label">كلمة السر</span>
+        <span class="field__box">
+          <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+          <input type="password" name="password" autocomplete="new-password" placeholder="8 حروف على الأقل" aria-describedby="errSignPass" data-min="8" data-msg-empty="اختار كلمة سر" data-msg-short="كلمة السر لازم 8 حروف على الأقل">
+        </span>
+        <span class="field__err" id="errSignPass" role="alert"></span>
+      </label>
+
+      <button class="btn" type="submit" data-done="تم إنشاء حسابك ✓">
+        <span class="btn__label">إنشاء الحساب</span>
+        <span class="btn__spin" aria-hidden="true"></span>
+        <span class="btn__check" aria-hidden="true">✓</span>
+      </button>
+      <p class="form__note" role="status"></p>
+    </form>
+
+    <p class="or">أو كمّل بـ</p>
+    <div class="socials">
+      <button class="social" type="button" data-social="Google" data-toast="التسجيل بـ Google هيتوصل قريب">Google</button>
+      <button class="social" type="button" data-social="GitHub" data-toast="التسجيل بـ GitHub هيتوصل قريب">GitHub</button>
+      <button class="social" type="button" data-social="Apple" data-toast="التسجيل بـ Apple هيتوصل قريب">Apple</button>
+    </div>
+  </section>
+</main>
+
+<section class="code" aria-label="الكود اللي بيشغّل اللمبة">
+  <div class="code__bar">
+    <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+    <span class="code__file">lamp.js</span>
+  </div>
+  <pre class="code__body" aria-hidden="true"><div class="code__row" data-line="1"><span class="code__ln">1</span><span class="code__cl"><span class="t-k">const</span> cord <span class="t-p">=</span> <span class="t-v">document</span><span class="t-p">.</span><span class="t-f">querySelector</span><span class="t-p">(</span><span class="t-s">'#cord'</span><span class="t-p">);</span></span></div><div class="code__row" data-line="2"><span class="code__ln">2</span><span class="code__cl"><span class="t-k">const</span> hues <span class="t-p">=</span> <span class="t-p">[</span><span class="t-n">45</span><span class="t-p">,</span> <span class="t-n">182</span><span class="t-p">,</span> <span class="t-n">345</span><span class="t-p">,</span> <span class="t-n">150</span><span class="t-p">,</span> <span class="t-n">220</span><span class="t-p">];</span></span></div><div class="code__row" data-line="3"><span class="code__ln">3</span><span class="code__cl"><span class="t-k">let</span> step <span class="t-p">=</span> <span class="t-p">-</span><span class="t-n">1</span><span class="t-p">;</span></span></div><div class="code__row" data-line="4"><span class="code__ln">4</span><span class="code__cl"> </span></div><div class="code__row is-current" data-line="5"><span class="code__ln">5</span><span class="code__cl">cord<span class="t-p">.</span><span class="t-f">addEventListener</span><span class="t-p">(</span><span class="t-s">'click'</span><span class="t-p">,</span> <span class="t-p">()</span> <span class="t-p">=&gt;</span> <span class="t-p">{</span></span></div><div class="code__row" data-line="6"><span class="code__ln">6</span><span class="code__cl">  step<span class="t-p">++;</span></span></div><div class="code__row" data-line="7"><span class="code__ln">7</span><span class="code__cl">  <span class="t-k">if</span> <span class="t-p">(</span>step <span class="t-p">&gt;=</span> hues<span class="t-p">.</span>length<span class="t-p">)</span> step <span class="t-p">=</span> <span class="t-p">-</span><span class="t-n">1</span><span class="t-p">;</span></span></div><div class="code__row" data-line="8"><span class="code__ln">8</span><span class="code__cl">  <span class="t-k">const</span> on <span class="t-p">=</span> step <span class="t-p">&gt;=</span> <span class="t-n">0</span><span class="t-p">;</span></span></div><div class="code__row" data-line="9"><span class="code__ln">9</span><span class="code__cl">  <span class="t-v">document</span><span class="t-p">.</span>body<span class="t-p">.</span>classList<span class="t-p">.</span><span class="t-f">toggle</span><span class="t-p">(</span><span class="t-s">'on'</span><span class="t-p">,</span> on<span class="t-p">);</span></span></div><div class="code__row" data-line="10"><span class="code__ln">10</span><span class="code__cl">  <span class="t-k">if</span> <span class="t-p">(</span>on<span class="t-p">)</span> <span class="t-f">setHue</span><span class="t-p">(</span>hues<span class="t-p">[</span>step<span class="t-p">]);</span></span></div><div class="code__row" data-line="11"><span class="code__ln">11</span><span class="code__cl">  <span class="t-f">pullCord</span><span class="t-p">(</span><span class="t-n">52</span><span class="t-p">);</span></span></div><div class="code__row" data-line="12"><span class="code__ln">12</span><span class="code__cl"><span class="t-p">});</span></span></div></pre>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
