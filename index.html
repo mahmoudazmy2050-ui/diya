@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ضياء — مساحتك</title>
-<meta name="description" content="صفحة دخول تفاعلية: اسحب خيط اللمبة تنوّر وتظهرلك مساحتك.">
+<title>ضياء الدين شاكر — مساحتك</title>
+<meta name="description" content="صفحة دخول تفاعلية: اسحب خيط المصباح ليضيء وتظهر مساحتك.">
 <meta name="theme-color" content="#030505">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030505'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23efbe4a'/%3E%3Cpath d='M16 18v7' stroke='%23efbe4a' stroke-width='2'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.remove('no-js');</script>
-<link rel="stylesheet" href="fonts.css?v=1">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="fonts.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -82,7 +82,7 @@
 
       <canvas class="dust" id="dust" aria-hidden="true"></canvas>
 
-      <button class="cord" id="cord" type="button" aria-label="اسحب خيط اللمبة" aria-pressed="false"></button>
+      <button class="cord" id="cord" type="button" aria-label="اسحب خيط المصباح" aria-pressed="false"></button>
     </div>
     <p class="hint">اسحب الخيط</p>
   </div>
@@ -94,11 +94,11 @@
     </div>
 
     <h2 class="auth__title" id="authTitle">أهلاً بيك</h2>
-    <p class="auth__sub" id="authSub">سجّل دخولك تكمّل من مكانك</p>
+    <p class="auth__sub" id="authSub">سجّل دخولك للوصول إلى حسابك</p>
 
     <div class="tabs" role="tablist" aria-label="تسجيل الدخول أو حساب جديد">
-      <button class="tab is-active" type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="panelLogin" data-tab="login" data-title="أهلاً بيك" data-sub="سجّل دخولك تكمّل من مكانك">تسجيل الدخول</button>
-      <button class="tab" type="button" role="tab" id="tabSignup" aria-selected="false" aria-controls="panelSignup" data-tab="signup" data-title="حساب جديد" data-sub="اعمل حسابك في دقيقة">حساب جديد</button>
+      <button class="tab is-active" type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="panelLogin" data-tab="login" data-title="أهلاً بيك" data-sub="سجّل دخولك للوصول إلى حسابك">تسجيل الدخول</button>
+      <button class="tab" type="button" role="tab" id="tabSignup" aria-selected="false" aria-controls="panelSignup" data-tab="signup" data-title="حساب جديد" data-sub="أنشئ حسابك في دقيقة">حساب جديد</button>
     </div>
 
     <form class="form" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin" novalidate>
@@ -106,7 +106,7 @@
         <span class="field__label">البريد الإلكتروني</span>
         <span class="field__box">
           <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-          <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="اكتب بريدك الإلكتروني" aria-describedby="errLoginEmail" data-msg-empty="اكتب بريدك الإلكتروني" data-msg-invalid="البريد الإلكتروني مش مظبوط">
+          <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="اكتب بريدك الإلكتروني" aria-describedby="errLoginEmail" data-msg-empty="اكتب بريدك الإلكتروني" data-msg-invalid="صيغة البريد الإلكتروني غير صحيحة">
         </span>
         <span class="field__err" id="errLoginEmail" role="alert"></span>
       </label>
@@ -114,7 +114,7 @@
       <div class="field" data-field>
         <div class="field__row">
           <span class="field__label">كلمة السر</span>
-          <a class="field__link" href="#" id="forgot" data-toast="اكتب بريدك وهنبعتلك رابط الاستعادة">نسيتها؟</a>
+          <a class="field__link" href="#" id="forgot" data-toast="اكتب بريدك وسنرسل لك رابط استعادة كلمة السر">نسيت كلمة السر؟</a>
         </div>
         <span class="field__box">
           <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
@@ -126,10 +126,10 @@
       <label class="check">
         <input type="checkbox" name="remember" checked>
         <span class="check__box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.4 4.6 9 10 3.2"/></svg></span>
-        <span>فاكرني</span>
+        <span>تذكّرني</span>
       </label>
 
-      <button class="btn" type="submit" data-done="تمام، دخلت ✓">
+      <button class="btn" type="submit" data-done="تم تسجيل الدخول ✓">
         <span class="btn__label">تسجيل الدخول</span>
         <span class="btn__spin" aria-hidden="true"></span>
         <span class="btn__check" aria-hidden="true">✓</span>
@@ -142,7 +142,7 @@
         <span class="field__label">الاسم</span>
         <span class="field__box">
           <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.6-3.7 4.2-5.4 7.5-5.4s5.9 1.7 7.5 5.4"/></svg>
-          <input type="text" name="name" autocomplete="name" placeholder="اسمك بالكامل" aria-describedby="errSignName" data-msg-empty="اكتب اسمك">
+          <input type="text" name="name" autocomplete="name" placeholder="اسمك الكامل" aria-describedby="errSignName" data-msg-empty="اكتب اسمك">
         </span>
         <span class="field__err" id="errSignName" role="alert"></span>
       </label>
@@ -151,7 +151,7 @@
         <span class="field__label">البريد الإلكتروني</span>
         <span class="field__box">
           <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-          <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="اكتب بريدك الإلكتروني" aria-describedby="errSignEmail" data-msg-empty="اكتب بريدك الإلكتروني" data-msg-invalid="البريد الإلكتروني مش مظبوط">
+          <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="اكتب بريدك الإلكتروني" aria-describedby="errSignEmail" data-msg-empty="اكتب بريدك الإلكتروني" data-msg-invalid="صيغة البريد الإلكتروني غير صحيحة">
         </span>
         <span class="field__err" id="errSignEmail" role="alert"></span>
       </label>
@@ -160,7 +160,7 @@
         <span class="field__label">كلمة السر</span>
         <span class="field__box">
           <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
-          <input type="password" name="password" autocomplete="new-password" placeholder="8 حروف على الأقل" aria-describedby="errSignPass" data-min="8" data-msg-empty="اختار كلمة سر" data-msg-short="كلمة السر لازم 8 حروف على الأقل">
+          <input type="password" name="password" autocomplete="new-password" placeholder="8 أحرف على الأقل" aria-describedby="errSignPass" data-min="8" data-msg-empty="اختر كلمة سر" data-msg-short="كلمة السر يجب أن تكون 8 أحرف على الأقل">
         </span>
         <span class="field__err" id="errSignPass" role="alert"></span>
       </label>
@@ -173,16 +173,16 @@
       <p class="form__note" role="status"></p>
     </form>
 
-    <p class="or">أو كمّل بـ</p>
+    <p class="or">أو تابع باستخدام</p>
     <div class="socials">
-      <button class="social" type="button" data-social="Google" data-toast="التسجيل بـ Google هيتوصل قريب">Google</button>
-      <button class="social" type="button" data-social="GitHub" data-toast="التسجيل بـ GitHub هيتوصل قريب">GitHub</button>
-      <button class="social" type="button" data-social="Apple" data-toast="التسجيل بـ Apple هيتوصل قريب">Apple</button>
+      <button class="social" type="button" data-social="Google" data-toast="التسجيل عبر Google سيتوفر قريبًا">Google</button>
+      <button class="social" type="button" data-social="GitHub" data-toast="التسجيل عبر GitHub سيتوفر قريبًا">GitHub</button>
+      <button class="social" type="button" data-social="Apple" data-toast="التسجيل عبر Apple سيتوفر قريبًا">Apple</button>
     </div>
   </section>
 </main>
 
-<section class="code" aria-label="الكود اللي بيشغّل اللمبة">
+<section class="code" aria-label="الكود الذي يشغّل المصباح">
   <div class="code__bar">
     <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
     <span class="code__file">lamp.js</span>
@@ -192,6 +192,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

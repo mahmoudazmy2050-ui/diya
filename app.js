@@ -1,4 +1,4 @@
-/* ضياء — منطق اللمبة وصفحة الدخول */
+/* ضياء — منطق المصباح وصفحة الدخول */
 (function () {
   'use strict';
 
@@ -143,11 +143,11 @@
 
       if (input.type === 'email') {
         if (!v) msg = input.getAttribute('data-msg-empty') || 'اكتب بريدك الإلكتروني';
-        else if (!emailRe.test(v)) msg = input.getAttribute('data-msg-invalid') || 'البريد الإلكتروني مش مظبوط';
+        else if (!emailRe.test(v)) msg = input.getAttribute('data-msg-invalid') || 'صيغة البريد الإلكتروني غير صحيحة';
       } else if (input.type === 'password') {
         var min = parseInt(input.getAttribute('data-min') || '1', 10);
         if (!v) msg = input.getAttribute('data-msg-empty') || 'اكتب كلمة السر';
-        else if (v.length < min) msg = input.getAttribute('data-msg-short') || ('كلمة السر لازم ' + min + ' حروف على الأقل');
+        else if (v.length < min) msg = input.getAttribute('data-msg-short') || ('كلمة السر يجب أن تكون ' + min + ' أحرف على الأقل');
       } else if (input.type === 'text') {
         if (v.length < 2) msg = input.getAttribute('data-msg-empty') || 'اكتب اسمك';
       }
@@ -191,7 +191,7 @@
         btn.classList.remove('is-busy');
         btn.classList.add('is-done');
         if (note) {
-          note.textContent = btn.getAttribute('data-done') || 'تمام ✓';
+          note.textContent = btn.getAttribute('data-done') || 'تم ✓';
           note.classList.add('is-on');
         }
         window.setTimeout(function () {
@@ -217,7 +217,7 @@
 
   Array.prototype.slice.call(document.querySelectorAll('.social')).forEach(function (b) {
     b.addEventListener('click', function () {
-      showToast((b.getAttribute('data-toast') || 'التسجيل بـ {name} هيتوصل قريب').replace('{name}', b.dataset.social));
+      showToast((b.getAttribute('data-toast') || 'التسجيل عبر {name} سيتوفر قريبًا').replace('{name}', b.dataset.social));
     });
   });
 
@@ -225,7 +225,7 @@
   if (forgot) {
     forgot.addEventListener('click', function (e) {
       e.preventDefault();
-      showToast(forgot.getAttribute('data-toast') || 'اكتب بريدك وهنبعتلك رابط الاستعادة');
+      showToast(forgot.getAttribute('data-toast') || 'اكتب بريدك وسنرسل لك رابط استعادة كلمة السر');
     });
   }
 
