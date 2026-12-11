@@ -95,15 +95,19 @@
   function renderCord() {
     var bx = beadX(), by = beadY();
     var ux = Math.sin(theta), uy = Math.cos(theta);
-    var tipX = bx - ux * 14, tipY = by - uy * 14;
+    var tipX = bx - ux * 12, tipY = by - uy * 12;
     /* ارتخاء لو الخيط قصير + انحناء بيمشي ورا الحركة */
     var slack = Math.max(0, LEN - rad);
     var sag = slack * 0.4 - omega * 4.5;
     var dx = tipX - AX, dy = tipY - AY;
     var len = Math.sqrt(dx * dx + dy * dy) || 1;
-    var cx = (AX + tipX) / 2 + (dy / len) * sag;
-    var cy = (AY + tipY) / 2 + (-dx / len) * sag;
-    lineEl.setAttribute('d', 'M' + AX + ' ' + AY + ' Q' + cx.toFixed(2) + ' ' + cy.toFixed(2) + ' ' + tipX.toFixed(2) + ' ' + tipY.toFixed(2));
+    /* قوس ناعم بدرجتين عشان الخيط يبقى منحنى متصل من غير كسر */
+    var nx = dy / len, ny = -dx / len;
+    var c1x = AX + (tipX - AX) * 0.33 + nx * sag * 0.55;
+    var c1y = AY + (tipY - AY) * 0.33 + ny * sag * 0.55;
+    var c2x = AX + (tipX - AX) * 0.72 + nx * sag * 0.95;
+    var c2y = AY + (tipY - AY) * 0.72 + ny * sag * 0.95;
+    lineEl.setAttribute('d', 'M' + AX + ' ' + AY + ' C' + c1x.toFixed(2) + ' ' + c1y.toFixed(2) + ' ' + c2x.toFixed(2) + ' ' + c2y.toFixed(2) + ' ' + tipX.toFixed(2) + ' ' + tipY.toFixed(2));
     knobEl.style.transform = 'translate(' + (bx - AX).toFixed(2) + 'px,' + (by - AY - LEN).toFixed(2) + 'px)';
     cord.style.transform = 'translateX(' + ((bx - AX) * U).toFixed(2) + 'px)';
   }
