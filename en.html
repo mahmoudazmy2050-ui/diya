@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#030505">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030505'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23efbe4a'/%3E%3Cpath d='M16 18v7' stroke='%23efbe4a' stroke-width='2'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.remove('no-js');</script>
-<link rel="stylesheet" href="fonts.css?v=9">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="fonts.css?v=10">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -124,7 +124,7 @@
       <button class="tab" type="button" role="tab" id="tabSignup" aria-selected="false" aria-controls="panelSignup" data-tab="signup" data-title="Sign Up" data-sub="Create an account to get started">Sign Up</button>
     </div>
 
-    <form class="form" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+    <form class="form" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin" novalidate autocomplete="off" onsubmit="return false">
       <label class="field" data-field>
         <span class="field__label">Email</span>
         <span class="field__box">
@@ -160,7 +160,7 @@
       <p class="form__note" role="status"></p>
     </form>
 
-    <form class="form" id="panelSignup" role="tabpanel" aria-labelledby="tabSignup" novalidate hidden>
+    <form class="form" id="panelSignup" role="tabpanel" aria-labelledby="tabSignup" novalidate autocomplete="off" onsubmit="return false" hidden>
       <label class="field" data-field>
         <span class="field__label">Name</span>
         <span class="field__box">
@@ -202,6 +202,7 @@
       <button class="social" type="button" data-social="GitHub" data-toast="GitHub sign-in is coming soon">GitHub</button>
       <button class="social" type="button" data-social="Apple" data-toast="Apple sign-in is coming soon">Apple</button>
     </div>
+    <p class="demo">Design demo only — please don't enter real credentials.</p>
   </section>
 </main>
 
@@ -215,6 +216,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

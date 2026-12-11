@@ -598,6 +598,15 @@ html[dir="rtl"] .or{letter-spacing:.06em;font-size:11.5px}
 }
 
 .socials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.demo{
+  margin:18px 0 0;
+  font-size:11px;
+  line-height:1.5;
+  text-align:center;
+  color:var(--muted-2);
+  letter-spacing:0;
+  text-transform:none;
+}
 .social{
   height:44px;
   border-radius:9px;
