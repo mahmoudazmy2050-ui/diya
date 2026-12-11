@@ -186,16 +186,21 @@ body.on .lamp__cone{opacity:1}
 body.on .lamp__pool{opacity:1}
 body.on .lamp__bulb{opacity:1}
 
-/* الخيط */
-.cordgroup{
-  transform-box:fill-box;
-  transform-origin:top center;
-  transition:transform .55s var(--spring);
+/* الخيط — الحركة كلها transform فقط، مفيش layout */
+.lamp__rig{will-change:transform}
+.cord__line{
+  transform-box:view-box;
+  transform-origin:284.5px 210px;
+  will-change:transform;
 }
-.lamp-stage.is-pulling .cordgroup{transform:translateY(46px) scaleY(1.06)}
-.lamp-stage:has(.cord:hover) .cordgroup,
-.lamp-stage:has(.cord:focus-visible) .cordgroup{transform:translateY(16px)}
-.lamp-stage.is-pulling .cord__bead{filter:drop-shadow(0 0 12px var(--accent))}
+.cord__knob{
+  transform-box:view-box;
+  transform-origin:286px 350px;
+  will-change:transform;
+}
+.lamp-stage.is-dragging .cord__bead{filter:drop-shadow(0 0 14px var(--accent))}
+.lamp-stage.is-dragging .cord__bead,
+.lamp-stage.is-dragging .hint{animation:none}
 
 
 /* دعوة خفيفة للسحب قبل ما اللمبة تنوّر */
@@ -218,19 +223,24 @@ body:not(.on) .hint{animation:invite 3.4s ease-in-out infinite}
 /* زر الخيط (منطقة الضغط الحقيقية) */
 .cord{
   position:absolute;
-  top:28%;
-  right:33%;
-  left:auto;
-  width:58px;
-  height:25%;
+  top:30%;
+  left:57.2%;
+  width:64px;
+  height:26%;
+  margin-left:-32px;
   padding:0;
   border:0;
   background:transparent;
   border-radius:999px;
   cursor:grab;
   z-index:2;
+  touch-action:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  overscroll-behavior:contain;
 }
-.cord:active{cursor:grabbing}
+.lamp-stage.is-dragging .cord{cursor:grabbing}
 .cord:focus-visible{
   outline:2px solid color-mix(in srgb,var(--accent) 70%,#fff 30%);
   outline-offset:6px;

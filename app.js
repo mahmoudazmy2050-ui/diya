@@ -34,15 +34,6 @@
     root.style.setProperty('--accent-ink', p.ink);
   }
 
-  function pullCord(px) {
-    stage.classList.remove('is-pulling');
-    void stage.offsetWidth;
-    stage.classList.add('is-pulling');
-    window.setTimeout(function () {
-      stage.classList.remove('is-pulling');
-    }, 560);
-  }
-
   function flicker() {
     stage.classList.remove('is-flicker');
     void stage.offsetWidth;
@@ -52,7 +43,7 @@
     }, 600);
   }
 
-  function pull() {
+  function toggleCord() {
     step++;
     if (step >= hues.length) step = -1;
 
@@ -65,12 +56,164 @@
       setHue(step);
       flicker();
     }
-    pullCord(52);
+    if (navigator.vibrate) {
+      try { navigator.vibrate(10); } catch (err) {}
+    }
   }
 
-  stage.addEventListener('click', function () {
-    pull();
+  /* ---------- الخيط: سحب حقيقي بيتبع الإصبع ---------- */
+
+  var PULL_MAX = 56;    /* أقصى شد بالبكسل زي حركة الصباع */
+  var THRESHOLD = 22;   /* حد التشغيل بالبكسل */
+  var lineEl = document.querySelector('.cord__line');
+  var knobEl = document.querySelector('.cord__knob');
+  var rigEl = document.querySelector('.lamp__rig');
+  var lampSvg = document.querySelector('.lamp');
+
+  /* كام بكسل في الشاشة يساوي وحدة واحدة من الـSVG (عشان السحب يبقى 1:1 مع الصباع) */
+  function pxPerUnit() {
+    var w = lampSvg ? lampSvg.getBoundingClientRect().width : 0;
+    return w > 0 ? w / 500 : 1;
+  }
+
+  var pullState = { y: 0, v: 0 };  /* الخيط: بيتبع الإصبع 1:1 */
+  var knobState = { y: 0, v: 0 };  /* الخرزة: بتتأخر ورا الخيط بسبرينج */
+  var rigState = { y: 0, v: 0 };   /* جسم اللمبة: بيميل ورا الشد */
+  var dragging = false;
+  var armed = false;
+  var rafId = 0;
+  var lastT = 0;
+  var pointerId = null;
+  var startClientY = 0;
+  var startY = 0;
+  var moved = 0;
+  var lastPointerAt = 0;
+
+  function springTo(s, target, k, c, h) {
+    var a = -k * (s.y - target) - c * s.v;
+    s.v += a * h;
+    s.y += s.v * h;
+  }
+
+  function renderCord() {
+    var u = pxPerUnit();
+    lineEl.style.transform = 'scaleY(' + ((126 + pullState.y / u) / 126).toFixed(4) + ')';
+    knobEl.style.transform = 'translateY(' + (knobState.y / u).toFixed(2) + 'px)';
+    rigEl.style.transform = 'translateY(' + (rigState.y * 0.12 / u).toFixed(2) + 'px)';
+  }
+
+  function frame(t) {
+    rafId = 0;
+    var dt = lastT ? (t - lastT) / 1000 : 0.016;
+    lastT = t;
+    if (dt > 0.06) dt = 0.06;
+
+    /* خطوات صغيرة بوقت ثابت: نفس الحركة على 60 و120 هرتز */
+    var n = Math.max(1, Math.ceil(dt / 0.008));
+    var h = dt / n;
+    for (var i = 0; i < n; i++) {
+      if (!dragging) springTo(pullState, 0, 420, 30, h);
+      springTo(knobState, pullState.y, 300, 26, h);
+      springTo(rigState, pullState.y, 220, 24, h);
+    }
+
+    if (pullState.y < 0) {
+      pullState.y = 0;
+      if (pullState.v < 0) pullState.v = 0;
+    }
+
+    /* التشغيل بيحصل عند حد الشد نفسه، من أول سحبة */
+    if (!armed && pullState.y >= THRESHOLD) {
+      armed = true;
+      toggleCord();
+    } else if (armed && pullState.y < THRESHOLD * 0.4) {
+      armed = false;
+    }
+
+    renderCord();
+
+    var calm = Math.abs(pullState.y) < 0.05 && Math.abs(pullState.v) < 2 &&
+               Math.abs(knobState.y) < 0.05 && Math.abs(knobState.v) < 2 &&
+               Math.abs(rigState.y) < 0.05 && Math.abs(rigState.v) < 2;
+    if (!dragging && calm) {
+      pullState.y = 0; pullState.v = 0;
+      knobState.y = 0; knobState.v = 0;
+      rigState.y = 0; rigState.v = 0;
+      renderCord();
+      lastT = 0;
+      return;
+    }
+    rafId = window.requestAnimationFrame(frame);
+  }
+
+  function startLoop() {
+    if (rafId) return;
+    rafId = window.requestAnimationFrame(frame);
+  }
+
+  cord.addEventListener('pointerdown', function (e) {
+    if (e.button != null && e.button !== 0) return;
+    dragging = true;
+    pointerId = e.pointerId;
+    startClientY = e.clientY;
+    startY = pullState.y;
+    moved = 0;
+    pullState.v = 0;
+    stage.classList.add('is-dragging');
+    if (cord.setPointerCapture) {
+      try { cord.setPointerCapture(pointerId); } catch (err) {}
+    }
+    if (e.cancelable) e.preventDefault();
+    startLoop();
   });
+
+  cord.addEventListener('pointermove', function (e) {
+    if (!dragging || e.pointerId !== pointerId) return;
+    var dy = e.clientY - startClientY;
+    if (Math.abs(dy) > moved) moved = Math.abs(dy);
+    var y = startY + dy;
+    if (y < 0) y = y * 0.3;                                  /* فوق: مقاومة */
+    if (y > PULL_MAX) y = PULL_MAX + (y - PULL_MAX) * 0.15;  /* تحت: مقاومة */
+    pullState.y = y;
+    pullState.v = 0;
+    startLoop();
+    if (e.cancelable) e.preventDefault();
+  });
+
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    stage.classList.remove('is-dragging');
+    if (cord.releasePointerCapture && pointerId != null) {
+      try { cord.releasePointerCapture(pointerId); } catch (err) {}
+    }
+    pointerId = null;
+    lastPointerAt = performance.now();
+
+    if (moved < 8) {
+      /* نقرة سريعة: شدة قصيرة بتوصّل لحد التشغيل وبترجع */
+      pullState.y = 0;
+      pullState.v = 1500;
+    } else {
+      pullState.v = 0;
+    }
+    startLoop();
+  }
+
+  cord.addEventListener('pointerup', endDrag);
+  cord.addEventListener('pointercancel', endDrag);
+  cord.addEventListener('lostpointercapture', endDrag);
+
+  /* الكيبورد: Enter أو Space */
+  cord.addEventListener('click', function (e) {
+    /* النقر باللمس أو الماوس متغطي في pointerup؛ ده للكيبورد بس */
+    if (performance.now() - lastPointerAt < 700) return;
+    pullState.y = 0;
+    pullState.v = 1400;
+    startLoop();
+  });
+
+  renderCord();
 
   /* ---------- التابات ---------- */
 
