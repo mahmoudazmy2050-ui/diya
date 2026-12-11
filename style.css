@@ -166,13 +166,15 @@ html[dir="rtl"] .brand__rule{letter-spacing:.18em;font-size:12px}
 }
 
 /* الرسم نفسه */
-.lamp__metal{fill:none;stroke:color-mix(in srgb,var(--accent) 16%,#0a1111 84%);stroke-width:13;stroke-linecap:round;stroke-linejoin:round;transition:stroke .7s var(--ease)}
-.lamp__ring{fill:none;stroke:var(--accent);stroke-width:5;opacity:.72;transition:opacity .5s var(--ease),stroke .7s var(--ease)}
+.lamp__metal{fill:none;stroke:color-mix(in srgb,var(--accent) 8%,#0e1817 92%);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;transition:stroke .7s var(--ease)}
+.lamp__ring{fill:none;stroke:var(--accent);stroke-width:4;opacity:.72;transition:opacity .5s var(--ease),stroke .7s var(--ease)}
 .lamp__shade{fill:url(#shadeGrad);stroke:color-mix(in srgb,var(--accent) 40%,#0d1414 60%);stroke-width:6.5;transition:stroke .7s var(--ease)}
 .lamp__inner{opacity:0;transition:opacity .8s var(--ease)}
-body.on .lamp__inner{opacity:.55}
-.lamp__rim{fill:none;stroke:var(--accent);stroke-width:4.5;opacity:.55;transition:opacity .6s var(--ease),stroke .7s var(--ease)}
-.lamp__base{fill:#0a1010;stroke:color-mix(in srgb,var(--accent) 38%,#0d1414 62%);stroke-width:5;transition:stroke .7s var(--ease)}
+body.on .lamp__inner{opacity:.42}
+.lamp__rim{fill:none;stroke:var(--accent);stroke-width:6;opacity:.55;transition:opacity .6s var(--ease),stroke .7s var(--ease)}
+.lamp__metal--hi{fill:none;stroke:rgba(255,255,255,.13);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .7s var(--ease)}
+.lamp__baseside{fill:#0a1211}
+.lamp__base{fill:#121c1b;stroke:color-mix(in srgb,var(--accent) 40%,#0d1414 60%);stroke-width:4;transition:stroke .7s var(--ease)}
 
 .lamp__glow{opacity:0;transition:opacity .75s var(--ease)}
 .lamp__cone{opacity:0;transition:opacity .8s var(--ease)}
@@ -215,10 +217,10 @@ body:not(.on) .hint{animation:invite 3.4s ease-in-out infinite}
 /* زر الخيط (منطقة الضغط الحقيقية) */
 .cord{
   position:absolute;
-  top:30%;
-  left:57.2%;
+  top:28%;
+  left:60.4%;
   width:64px;
-  height:26%;
+  height:21.5%;
   margin-left:-32px;
   padding:0;
   border:0;
