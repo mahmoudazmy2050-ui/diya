@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضياء — مساحتك</title>
+<meta name="description" content="صفحة دخول تفاعلية: اسحب خيط اللمبة تنوّر وتظهرلك مساحتك.">
+<meta name="theme-color" content="#030505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030505'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23efbe4a'/%3E%3Cpath d='M16 18v7' stroke='%23efbe4a' stroke-width='2'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.remove('no-js');</script>
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="brand">
+  <h1 class="brand__name">ضياء الدين شاكر</h1>
+  <p class="brand__rule"><span>مطوّر ويب متكامل</span></p>
+</header>
+
+<main class="scene">
+
+  <div class="lampwrap">
+    <div class="lamp-stage" id="stage">
+      <svg class="lamp" viewBox="0 0 500 700" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--accent);stop-opacity:.5"/>
+            <stop offset=".45" style="stop-color:var(--accent);stop-opacity:.18"/>
+            <stop offset="1" style="stop-color:var(--accent);stop-opacity:.02"/>
+          </linearGradient>
+          <radialGradient id="poolGrad" cx=".5" cy=".5" r=".5">
+            <stop offset="0" style="stop-color:var(--accent);stop-opacity:.55"/>
+            <stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/>
+          </radialGradient>
+          <radialGradient id="bulbGrad" cx=".5" cy=".5" r=".5">
+            <stop offset="0" style="stop-color:#fff;stop-opacity:.95"/>
+            <stop offset=".55" style="stop-color:var(--accent);stop-opacity:.75"/>
+            <stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/>
+          </radialGradient>
+          <linearGradient id="shadeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:#101a19"/>
+            <stop offset="1" style="stop-color:#070d0d"/>
+          </linearGradient>
+          <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="9"/>
+          </filter>
+          <filter id="softer" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="26"/>
+          </filter>
+        </defs>
+
+        <!-- الضوء -->
+        <g class="lamp__cone" filter="url(#soft)">
+          <polygon points="156,208 344,208 470,612 -10,612" fill="url(#coneGrad)"/>
+        </g>
+        <ellipse class="lamp__pool" cx="206" cy="610" rx="210" ry="32" fill="url(#poolGrad)" filter="url(#softer)"/>
+        <ellipse class="lamp__glow" cx="250" cy="204" rx="92" ry="17" fill="url(#bulbGrad)" filter="url(#soft)"/>
+        <ellipse class="lamp__bulb" cx="250" cy="206" rx="22" ry="5.5" fill="#fff" opacity=".85"/>
+
+        <g transform="rotate(-2.5 230 400)">
+          <path class="lamp__shade" d="M154 202 A96 88 0 0 1 346 202 Z"/>
+          <ellipse class="lamp__rim" cx="250" cy="202" rx="96" ry="15"/>
+          <ellipse class="lamp__inner" cx="250" cy="198" rx="86" ry="34" fill="url(#bulbGrad)" filter="url(#soft)"/>
+          <path class="lamp__metal" d="M190 216 L152 414"/>
+          <path class="lamp__metal" d="M152 414 L206 584"/>
+          <path class="lamp__metal" d="M206 584 L206 598"/>
+          <circle class="lamp__ring" cx="152" cy="414" r="10"/>
+          <circle cx="152" cy="414" r="3.4" fill="#0b1211"/>
+          <ellipse class="lamp__base" cx="206" cy="606" rx="98" ry="18"/>
+          <ellipse cx="206" cy="603" rx="34" ry="6" fill="#0e1616" opacity=".85"/>
+
+          <g class="cordgroup">
+            <path d="M286 210 L286 336" fill="none" style="stroke:var(--accent);stroke-width:3;stroke-linecap:round;opacity:.85"/>
+            <circle class="cord__bead" cx="286" cy="350" r="10" fill="none" style="stroke:var(--accent);stroke-width:3.6"/>
+            <circle cx="286" cy="350" r="3" style="fill:var(--accent)"/>
+          </g>
+        </g>
+      </svg>
+
+      <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+
+      <button class="cord" id="cord" type="button" aria-label="اسحب خيط اللمبة" aria-pressed="false"></button>
+    </div>
+    <p class="hint">اسحب الخيط</p>
+  </div>
+
+  <section class="auth" id="auth" aria-labelledby="authTitle">
+    <div class="auth__top">
+      <span class="auth__eyebrow">مساحتك</span>
+      <span class="auth__dot" aria-hidden="true"></span>
+    </div>
+
+    <h2 class="auth__title" id="authTitle">أهلاً بيك</h2>
+    <p class="auth__sub" id="authSub">سجّل دخولك تكمّل من مكانك</p>
+
+    <div class="tabs" role="tablist" aria-label="تسجيل الدخول أو حساب جديد">
+      <button class="tab is-active" type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="panelLogin" data-tab="login" data-title="أهلاً بيك" data-sub="سجّل دخولك تكمّل من مكانك">تسجيل الدخول</button>
+      <button class="tab" type="button" role="tab" id="tabSignup" aria-selected="false" aria-controls="panelSignup" data-tab="signup" data-title="حساب جديد" data-sub="اعمل حسابك في دقيقة">حساب جديد</button>
+    </div>
+
+    <form class="form" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+      <label class="field" data-field>
+        <span class="field__label">البريد الإلكتروني</span>
+        <span class="field__box">
+          <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          <input type="email" name="email" inputmode="email" autocomplete="email" placeholder="اكتب بريدك الإلكتروني" aria-describedby="errLoginEmail" data-msg-empty="اكتب بريدك الإلكتروني" data-msg-invalid="البريد الإلكتروني مش مظبوط">
+        </span>
+        <span class="field__err" id="errLoginEmail" role="alert"></span>
+      </label>
+
+      <div class="field" data-field>
+        <div class="field__row">
+          <span class="field__label">كلمة السر</span>
+          <a class="field__link" href="#" id="forgot" data-toast="اكتب بريدك وهنبعتلك رابط الاستعادة">نسيتها؟</a>
+        </div>
+        <span class="field__box">
+          <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+          <input type="password" name="password" autocomplete="current-password" placeholder="اكتب كلمة السر" aria-describedby="errLoginPass" data-msg-empty="اكتب كلمة السر">
+        </span>
+        <span class="field__err" id="errLoginPass" role="alert"></span>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" name="remember" checked>
+        <span class="check__box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.4 4.6 9 10 3.2"/></svg></span>
+        <span>فاكرني</span>
+      </label>
+
+      <button class="btn" type="submit" data-done="تمام، دخلت ✓">
+        <span class="btn__label">تسجيل الدخول</span>
+        <span class="btn__spin" aria-hidden="true"></span>
+        <span class="btn__check" aria-hidden="true">✓</span>
+      </button>
+      <p class="form__note" role="status"></p>
+    </form>
+
+    <form class="form" id="panelSignup" role="tabpanel" aria-labelledby="tabSignup" novalidate hidden>
+      <label class="field" data-field>
+        <span class="field__label">الاسم</span>
+        <span class="field__box">
+          <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.6-3.7 4.2-5.4 7.5-5.4s5.9 1.7 7.5 5.4"/></svg>
+          <input type="text" name="name" autocomplete="name" placeholder="اسمك بالكامل" aria-describedby="errSignName" data-msg-empty="اكتب اسمك">
+        </span>
