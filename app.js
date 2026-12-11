@@ -61,86 +61,94 @@
     }
   }
 
-  /* ---------- الخيط: سحب حقيقي بيتبع الإصبع ---------- */
+  /* ---------- الخيط: بندول حقيقي ---------- */
 
-  var PULL_MAX = 56;    /* أقصى شد بالبكسل زي حركة الصباع */
-  var THRESHOLD = 22;   /* حد التشغيل بالبكسل */
+  var AX = 286, AY = 210, LEN = 140;  /* نقطة تعليق الخيط وطوله بوحدات الـSVG */
+  var T_SWING = 1.05;                 /* مدة الذبذبة الكاملة بالثانية */
+  var W0 = 2 * Math.PI / T_SWING;
+  var ZETA = 0.09;                    /* التخميد */
+  var DAMP = 2 * ZETA * W0;
+  var KR = 260, CR = 26;              /* مرونة الخيط نفسه */
+  var MAX_STRETCH = 0.55;             /* أقصى شد */
+  var FIRE = 0.13;                    /* نسبة الشد اللي بتشغّل اللمبة */
+  var MAX_ANGLE = 0.85;               /* أقصى ميل */
+  var DT = 1 / 240;                   /* خطوة الفيزياء الثابتة */
+
   var lineEl = document.querySelector('.cord__line');
   var knobEl = document.querySelector('.cord__knob');
-  var rigEl = document.querySelector('.lamp__rig');
   var lampSvg = document.querySelector('.lamp');
 
-  /* كام بكسل في الشاشة يساوي وحدة واحدة من الـSVG (عشان السحب يبقى 1:1 مع الصباع) */
-  function pxPerUnit() {
-    var w = lampSvg ? lampSvg.getBoundingClientRect().width : 0;
-    return w > 0 ? w / 500 : 1;
+  var theta = 0, omega = 0;   /* زاوية الميل وسرعتها */
+  var rad = LEN, radV = 0;    /* طول الخيط وسرعة تغيّره */
+  var dragging = false, armed = false, rafId = 0, lastT = 0, acc = 0;
+  var pointerId = null, moved = 0, lastPointerAt = 0;
+  var grabX = 0, grabY = 0, prevTheta = 0, prevTime = 0, U = 1;
+
+  function refreshScale() {
+    var b = lampSvg ? lampSvg.getBoundingClientRect() : null;
+    U = b && b.width > 0 ? b.width / 500 : 1;
   }
 
-  var pullState = { y: 0, v: 0 };  /* الخيط: بيتبع الإصبع 1:1 */
-  var knobState = { y: 0, v: 0 };  /* الخرزة: بتتأخر ورا الخيط بسبرينج */
-  var rigState = { y: 0, v: 0 };   /* جسم اللمبة: بيميل ورا الشد */
-  var dragging = false;
-  var armed = false;
-  var rafId = 0;
-  var lastT = 0;
-  var pointerId = null;
-  var startClientY = 0;
-  var startY = 0;
-  var moved = 0;
-  var lastPointerAt = 0;
-
-  function springTo(s, target, k, c, h) {
-    var a = -k * (s.y - target) - c * s.v;
-    s.v += a * h;
-    s.y += s.v * h;
-  }
+  function beadX() { return AX + rad * Math.sin(theta); }
+  function beadY() { return AY + rad * Math.cos(theta); }
 
   function renderCord() {
-    var u = pxPerUnit();
-    lineEl.style.transform = 'scaleY(' + ((126 + pullState.y / u) / 126).toFixed(4) + ')';
-    knobEl.style.transform = 'translateY(' + (knobState.y / u).toFixed(2) + 'px)';
-    rigEl.style.transform = 'translateY(' + (rigState.y * 0.12 / u).toFixed(2) + 'px)';
+    var bx = beadX(), by = beadY();
+    var ux = Math.sin(theta), uy = Math.cos(theta);
+    var tipX = bx - ux * 14, tipY = by - uy * 14;
+    /* ارتخاء لو الخيط قصير + انحناء بيمشي ورا الحركة */
+    var slack = Math.max(0, LEN - rad);
+    var sag = slack * 0.4 - omega * 4.5;
+    var dx = tipX - AX, dy = tipY - AY;
+    var len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var cx = (AX + tipX) / 2 + (dy / len) * sag;
+    var cy = (AY + tipY) / 2 + (-dx / len) * sag;
+    lineEl.setAttribute('d', 'M' + AX + ' ' + AY + ' Q' + cx.toFixed(2) + ' ' + cy.toFixed(2) + ' ' + tipX.toFixed(2) + ' ' + tipY.toFixed(2));
+    knobEl.style.transform = 'translate(' + (bx - AX).toFixed(2) + 'px,' + (by - AY - LEN).toFixed(2) + 'px)';
+    cord.style.transform = 'translateX(' + ((bx - AX) * U).toFixed(2) + 'px)';
+  }
+
+  function physics(h) {
+    if (dragging) return;
+    /* بندول مخمّد:  θ'' = -(g/L)·sin θ - c·ω */
+    omega += (-W0 * W0 * Math.sin(theta) - DAMP * omega) * h;
+    theta += omega * h;
+    /* الخيط نفسه مرن شوية */
+    radV += (-KR * (rad - LEN) - CR * radV) * h;
+    rad += radV * h;
+    if (rad < LEN * 0.9) { rad = LEN * 0.9; radV = 0; }
+    if (theta > 1.4) { theta = 1.4; omega = -omega * 0.5; }
+    if (theta < -1.4) { theta = -1.4; omega = -omega * 0.5; }
   }
 
   function frame(t) {
     rafId = 0;
-    var dt = lastT ? (t - lastT) / 1000 : 0.016;
+    var dt = lastT ? (t - lastT) / 1000 : 1 / 60;
     lastT = t;
-    if (dt > 0.06) dt = 0.06;
+    if (dt > 0.1) dt = 0.1;
 
-    /* خطوات صغيرة بوقت ثابت: نفس الحركة على 60 و120 هرتز */
-    var n = Math.max(1, Math.ceil(dt / 0.008));
-    var h = dt / n;
-    for (var i = 0; i < n; i++) {
-      if (!dragging) springTo(pullState, 0, 420, 30, h);
-      springTo(knobState, pullState.y, 300, 26, h);
-      springTo(rigState, pullState.y, 220, 24, h);
-    }
+    /* وقت متراكم بخطوة ثابتة، عشان الحركة تبقى واحدة على أي شاشة */
+    acc += dt;
+    while (acc >= DT) { physics(DT); acc -= DT; }
 
-    if (pullState.y < 0) {
-      pullState.y = 0;
-      if (pullState.v < 0) pullState.v = 0;
-    }
-
-    /* التشغيل بيحصل عند حد الشد نفسه، من أول سحبة */
-    if (!armed && pullState.y >= THRESHOLD) {
-      armed = true;
-      toggleCord();
-    } else if (armed && pullState.y < THRESHOLD * 0.4) {
-      armed = false;
+    if (dragging) {
+      var now = t / 1000;
+      if (prevTime) {
+        var inst = (theta - prevTheta) / Math.max(0.001, now - prevTime);
+        omega = omega * 0.55 + inst * 0.45;
+      }
+      prevTheta = theta;
+      prevTime = now;
     }
 
     renderCord();
 
-    var calm = Math.abs(pullState.y) < 0.05 && Math.abs(pullState.v) < 2 &&
-               Math.abs(knobState.y) < 0.05 && Math.abs(knobState.v) < 2 &&
-               Math.abs(rigState.y) < 0.05 && Math.abs(rigState.v) < 2;
-    if (!dragging && calm) {
-      pullState.y = 0; pullState.v = 0;
-      knobState.y = 0; knobState.v = 0;
-      rigState.y = 0; rigState.v = 0;
+    var calm = !dragging && Math.abs(theta) < 0.001 && Math.abs(omega) < 0.01 &&
+               Math.abs(rad - LEN) < 0.05 && Math.abs(radV) < 0.5;
+    if (calm) {
+      theta = 0; omega = 0; rad = LEN; radV = 0;
       renderCord();
-      lastT = 0;
+      lastT = 0; acc = 0;
       return;
     }
     rafId = window.requestAnimationFrame(frame);
@@ -151,14 +159,24 @@
     rafId = window.requestAnimationFrame(frame);
   }
 
+  function pointFromEvent(e) {
+    var b = lampSvg.getBoundingClientRect();
+    var s = b.width > 0 ? b.width / 500 : 1;
+    return { x: (e.clientX - b.left) / s, y: (e.clientY - b.top) / s };
+  }
+
   cord.addEventListener('pointerdown', function (e) {
     if (e.button != null && e.button !== 0) return;
+    refreshScale();
     dragging = true;
     pointerId = e.pointerId;
-    startClientY = e.clientY;
-    startY = pullState.y;
     moved = 0;
-    pullState.v = 0;
+    armed = false;
+    var p = pointFromEvent(e);
+    grabX = beadX() - p.x;
+    grabY = beadY() - p.y;
+    prevTheta = theta;
+    prevTime = performance.now() / 1000;
     stage.classList.add('is-dragging');
     if (cord.setPointerCapture) {
       try { cord.setPointerCapture(pointerId); } catch (err) {}
@@ -169,18 +187,23 @@
 
   cord.addEventListener('pointermove', function (e) {
     if (!dragging || e.pointerId !== pointerId) return;
-    var dy = e.clientY - startClientY;
-    if (Math.abs(dy) > moved) moved = Math.abs(dy);
-    var y = startY + dy;
-    if (y < 0) y = y * 0.3;                                  /* فوق: مقاومة */
-    if (y > PULL_MAX) y = PULL_MAX + (y - PULL_MAX) * 0.15;  /* تحت: مقاومة */
-    pullState.y = y;
-    pullState.v = 0;
+    var p = pointFromEvent(e);
+    var dx = p.x + grabX - AX;
+    var dy = p.y + grabY - AY;
+    var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+    if (Math.abs(dist - LEN) > moved) moved = Math.abs(dist - LEN);
+    var minR = LEN * 0.82, maxR = LEN * (1 + MAX_STRETCH);
+    rad = Math.min(maxR, Math.max(minR, dist));
+    theta = Math.max(-MAX_ANGLE, Math.min(MAX_ANGLE, Math.atan2(dx, dy)));
+    if (!armed && rad >= LEN * (1 + FIRE)) {
+      armed = true;
+      toggleCord();
+    }
     startLoop();
     if (e.cancelable) e.preventDefault();
   });
 
-  function endDrag(e) {
+  function endDrag() {
     if (!dragging) return;
     dragging = false;
     stage.classList.remove('is-dragging');
@@ -190,12 +213,15 @@
     pointerId = null;
     lastPointerAt = performance.now();
 
-    if (moved < 8) {
-      /* نقرة سريعة: شدة قصيرة بتوصّل لحد التشغيل وبترجع */
-      pullState.y = 0;
-      pullState.v = 1500;
-    } else {
-      pullState.v = 0;
+    if (moved < 6) {
+      /* نقرة: تشغيل + دفعة صغيرة تبدأ الذبذبة */
+      if (!armed) { armed = true; toggleCord(); }
+      rad = LEN * 1.12;
+      radV = -30;
+      omega = (Math.random() < 0.5 ? -1 : 1) * 0.9;
+    } else if (Math.abs(omega) < 0.35) {
+      /* شد لتحت لوحده: لمسة ميل صغيرة عشان الخيط يتمايل طبيعي */
+      omega += (Math.random() < 0.5 ? -1 : 1) * 0.45;
     }
     startLoop();
   }
@@ -204,15 +230,19 @@
   cord.addEventListener('pointercancel', endDrag);
   cord.addEventListener('lostpointercapture', endDrag);
 
-  /* الكيبورد: Enter أو Space */
-  cord.addEventListener('click', function (e) {
-    /* النقر باللمس أو الماوس متغطي في pointerup؛ ده للكيبورد بس */
+  /* الكيبورد */
+  cord.addEventListener('click', function () {
     if (performance.now() - lastPointerAt < 700) return;
-    pullState.y = 0;
-    pullState.v = 1400;
+    if (!armed) { armed = true; toggleCord(); }
+    rad = LEN * 1.12;
+    radV = -30;
+    omega = (Math.random() < 0.5 ? -1 : 1) * 0.9;
+    armed = false;
     startLoop();
   });
 
+  window.addEventListener('resize', function () { refreshScale(); renderCord(); });
+  refreshScale();
   renderCord();
 
   /* ---------- التابات ---------- */

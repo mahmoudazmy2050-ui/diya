@@ -188,16 +188,8 @@ body.on .lamp__bulb{opacity:1}
 
 /* الخيط — الحركة كلها transform فقط، مفيش layout */
 .lamp__rig{will-change:transform}
-.cord__line{
-  transform-box:view-box;
-  transform-origin:284.5px 210px;
-  will-change:transform;
-}
-.cord__knob{
-  transform-box:view-box;
-  transform-origin:286px 350px;
-  will-change:transform;
-}
+.cord__line{will-change:transform}
+.cord__knob{will-change:transform}
 .lamp-stage.is-dragging .cord__bead{filter:drop-shadow(0 0 14px var(--accent))}
 .lamp-stage.is-dragging .cord__bead,
 .lamp-stage.is-dragging .hint{animation:none}
